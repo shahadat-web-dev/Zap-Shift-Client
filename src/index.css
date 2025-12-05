@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+@plugin "daisyui" {
+   themes: light --default
+};
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #CAEB66;
+  --color-secondary: #03373D;
+}
+
+body {
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+/* Default navbar link style */
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: 0.2s ease-in-out;
+}
+
+/* Active link style (Figma: Lime background, bold, dark text) */
+.nav-active {
+  background-color: #CAEB66;
+  color: #03373D;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.nav-active:hover {
+  background-color: #B7DD55; /* hover color */
+}
+.list-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}

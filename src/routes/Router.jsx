@@ -1,0 +1,148 @@
+import { createBrowserRouter } from "react-router";
+import RootLayout from "../layout/RootLayout";
+import Home from "../pages/home/Home/Home";
+import Coverage from "../pages/Coverage/Coverage";
+import Error404 from "../pages/Error/Error404";
+import About from "../pages/About/About";
+import Rider from "../pages/Rider/Rider";
+import AuthLayout from "../layout/AuthLayout";
+import Login from "../pages/Auth/Login/Login";
+import Register from "../pages/Auth/Register/Register";
+import PriveteRoute from "./PriveteRoute";
+import SendPercel from "../pages/SendPercel/SendPercel";
+import DashbordLayout from "../layout/DashbordLayout";
+import MyParcels from "../pages/Dashboard/MyParcels/MyParcels";
+import Payment from "../pages/Dashboard/Payment/Payment";
+import PaymentSuccess from "../pages/Dashboard/Payment/PaymentSuccess";
+import PaymentCancelled from "../pages/Dashboard/Payment/PaymentCancelled";
+import PaymentHistory from "../pages/Dashboard/PaymentHistory/PaymentHistory";
+import ApproveRiders from "../pages/Dashboard/ApproveRiders/ApproveRiders";
+import LoadingPage from "../components/Logo/LoadingPage/LoadingPage";
+import UsersManagement from "../pages/Dashboard/UsersManagement/UsersManagement";
+import AdminRoute from "./AdminRoute";
+import AssignRiders from "../pages/Dashboard/AssignRiders/AssignRiders";
+import RiderRoute from "./RiderRoute";
+import AssignedDelivery from "../pages/Dashboard/AssignedDelivery/AssignedDelivery";
+import CompletedDeliveries from "../pages/Dashboard/CompletedDeliveries/CompletedDeliveries";
+import ParcelTrack from "../pages/ParcelTrack/ParcelTrack";
+import DashboardHome from "../pages/Dashboard/DashboardHome/DashboardHome";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: RootLayout,
+    hydrateFallbackElement: <LoadingPage></LoadingPage>,
+    children: [
+      {
+        index: true,
+        Component: Home
+      },
+      {
+        path: 'rider',
+        element: <PriveteRoute>
+          <Rider></Rider>
+        </PriveteRoute>,
+        loader: () => fetch('/serviceCenters.json').then(res => res.json())
+      },
+      {
+        path: 'send-parcel',
+        element: <PriveteRoute>
+          <SendPercel></SendPercel>
+        </PriveteRoute>,
+        loader: () => fetch('/serviceCenters.json').then(res => res.json())
+      },
+      {
+        path: 'coverage',
+        Component: Coverage,
+        loader: () => fetch('/serviceCenters.json').then(res => res.json())
+      },
+      {
+          path: 'parcel-track/:trackingId',
+          Component: ParcelTrack
+      },
+      {
+        path: 'about',
+        Component: About
+      },
+      {
+        path: '*',
+        Component: Error404
+      }
+    ]
+  },
+
+  // Auth-Layout
+  {
+    path: '/',
+    Component: AuthLayout,
+    children: [
+      {
+        path: 'login',
+        Component: Login
+      },
+      {
+        path: 'register',
+        Component: Register
+      },
+    ]
+  },
+
+  // Dashbord-Layout
+  {
+    path: 'dashboard',
+    element: <PriveteRoute>
+      <DashbordLayout></DashbordLayout>
+    </PriveteRoute>,
+    children: [
+      {
+        index: true,
+        Component: DashboardHome
+      },
+      {
+        path: 'my-parcels',
+        Component: MyParcels
+      },
+      {
+        path: 'payment/:parcelId',
+        Component: Payment
+      },
+      {
+        path: 'payment-history',
+        Component: PaymentHistory
+      },
+      {
+        path: 'payment-success',
+        Component: PaymentSuccess
+      },
+      {
+        path: 'payment-cancelled',
+        Component: PaymentCancelled
+      },
+
+      // rider only routes
+      {
+        path: 'assigned-deliveries',
+        element: <RiderRoute><AssignedDelivery/></RiderRoute>
+      },
+      {
+        path: 'completed-deliveries',
+        element: <RiderRoute><CompletedDeliveries/></RiderRoute>
+      },
+
+
+      // admin only routes
+      {
+        path: 'approve-riders',
+        element: <AdminRoute><ApproveRiders></ApproveRiders></AdminRoute>
+      },
+      {
+        path: 'assign-riders',
+        element: <AdminRoute><AssignRiders/></AdminRoute>
+      },
+      {
+        path: 'users-management',
+        element: <AdminRoute><UsersManagement></UsersManagement></AdminRoute>
+      }
+    ]
+  }
+]);
